@@ -23,12 +23,12 @@
 int main(int argc, char **argv) {
 
     if (!isatty(STDIN_FILENO)) {
-        fprintf(stderr, "Cclicker: interactive terminal input is not supported");
+        fprintf(stderr, "Cclicker: interactive terminal input is not supported\n");
         return INVALID_ARG;
     }
 
     if (argc <= 1) {
-        fprintf(stderr, "Cclicker: missing parameters");
+        fprintf(stderr, "Cclicker: missing parameters\n");
         return INVALID_ARG;
     }
 
