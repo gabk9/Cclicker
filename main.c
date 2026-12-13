@@ -16,10 +16,6 @@
     #define STDIN_FILENO 0
 #endif
 
-#if defined(__APPLE__) && !defined(CCLICKER_HAS_APPLE_HEADERS)
-    #warning "this project currently does not support macOS in this build"
-#endif
-
 int main(int argc, char **argv) {
 
     if (!isatty(STDIN_FILENO)) {

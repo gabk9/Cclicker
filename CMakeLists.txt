@@ -27,7 +27,13 @@ if(WIN32)
         target_compile_options(Cclicker PRIVATE /FI"${CMAKE_SOURCE_DIR}\\includes\\msvc_compat.h")
     endif()
 else()
-    target_link_libraries(Cclicker m)
+    target_link_libraries(Cclicker PRIVATE m)
+    if(APPLE)
+        target_link_libraries(Cclicker PRIVATE
+            "-framework ApplicationServices"
+            "-framework CoreFoundation"
+        )
+    endif()
 endif()
 
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")

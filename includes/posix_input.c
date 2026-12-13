@@ -41,6 +41,9 @@ void destroy_virtual_mouse(int fd) {
 
 #elif defined(__APPLE__)
 
+#include <CoreGraphics/CGEventTypes.h>
+#include <ApplicationServices/ApplicationServices.h>
+
 void emit_mouse(CGEventType type, CGPoint mouse_pos, CGMouseButton button) {
     CGEventRef event = CGEventCreateMouseEvent(NULL, type, mouse_pos, button);
     CGEventPost(kCGHIDEventTap, event);

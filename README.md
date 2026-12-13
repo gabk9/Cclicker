@@ -19,7 +19,7 @@
 | -------- | :------------- |
 | Windows  | ✅ Supported   |
 | Linux    | ✅ Supported   |
-| macOS    | ⚠️ Untested    |
+| macOS    | ✅ Supported   |
 
 ---
 
@@ -56,9 +56,18 @@ winget install --id MSYS2.MSYS2 -e
 
 ---
 
-### macOS (using brew installer)
+### macOS
+
+*homebrew installer*
+
 ```bash
 brew install cmake git
+```
+
+*macports installer*
+
+```bash
+sudo port install cmake git
 ```
 
 ---
@@ -77,8 +86,6 @@ cd build
 
 cmake ..
 cmake --build .
-
-./Cclicker
 ```
 
 ---

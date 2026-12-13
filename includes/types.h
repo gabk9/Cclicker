@@ -22,7 +22,7 @@ typedef struct button_info {
 #elif __APPLE__
     CGEventType down;
     CGEventType up;
-    CGMouseButton btn;
+    CGMouseButton code;
 #endif
 } b_info;
 

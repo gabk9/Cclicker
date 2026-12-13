@@ -75,10 +75,6 @@ void cclicker_start(Cclicker *cc) {
 
 #ifdef __linux__
     int fd = create_virtual_mouse("Cclicker_virtual_mouse", info->code);
-#elif defined(__APPLE__)
-    CGEventRef current = CGEventCreate(NULL);
-    CGPoint pos = CGEventGetLocation(current);
-    CFRelease(current);
 #endif
 
     for (;;) {
@@ -109,8 +105,12 @@ void cclicker_start(Cclicker *cc) {
         emit(fd, EV_KEY, info->code, 0);
         emit(fd, EV_SYN, SYN_REPORT, 0);    
     #elif __APPLE__
-        emit_mouse(info->down, pos, info->btn);
-        emit_mouse(info->up, pos, info->btn);
+        CGEventRef current = CGEventCreate(NULL);
+        CGPoint pos = CGEventGetLocation(current);
+        CFRelease(current);
+
+        emit_mouse(info->down, pos, info->code);
+        emit_mouse(info->up, pos, info->code);
     #endif
 
         total_clicks++;
