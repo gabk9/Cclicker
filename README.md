@@ -159,7 +159,7 @@ Cclicker
 │   └── uinput subsystem
 │
 └── macOS Backend
-    └── Quartz Event Services (Core Graphics)
+    └── Quartz Event Services (Core Graphics) and ApplicationServices
 ```
 
 This design allows a graphical interface to be built on top of Cclicker without needing to handle operating-system-specific input APIs.
