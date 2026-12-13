@@ -200,7 +200,7 @@ The engine is capable of generating hundreds or thousands of clicks per second d
 ## Future Plans
 
 - [X] Multiple mouse buttons
-- [ ] macOS support
+- [X] macOS support
 
 ---
 ## License
